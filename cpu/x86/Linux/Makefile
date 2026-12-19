@@ -6,7 +6,8 @@ BP=../../..
 MFLAGS = -m32
 
 OPT = -O
-CFLAGS	= -g ${MFLAGS} -DTARGET_X86
+# The 32-bit builder must be able to stat files with 64-bit inode numbers.
+CFLAGS	= -g ${MFLAGS} -DTARGET_X86 -D_FILE_OFFSET_BITS=64
 LFLAGS = ${MFLAGS}
 
 # Uncomment these lines to include X windows support to the wrapper
