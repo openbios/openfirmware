@@ -55,6 +55,7 @@ which is part of the Forth image file.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 #include <sys/mman.h>
 
@@ -249,6 +250,8 @@ typedef long quadlet;
 
 #ifdef BSD
 # include <sys/time.h>
+#endif
+#if defined(BSD) || defined(__linux__)
 # include <sys/ioctl.h>	/* For FIONREAD */
 #endif
 
@@ -2135,7 +2138,7 @@ c_getenv(char *str)
 INTERNAL long
 today(void)
 {
-	long tadd;
+	time_t tadd;
 	time(&tadd);
 	return((long)localtime(&tadd));
 }
